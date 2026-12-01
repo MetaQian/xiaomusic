@@ -88,6 +88,26 @@
   width: 20px !important;
   height: 20px !important;
 }
+/* ===== 设置弹窗：关闭按钮 X 移到弹窗右上角（惯例位置） =====
+   手机/平板（<1024px）导航标签占顶行，原 X 在第二行（导航下面）。
+   现将 X 绝对定位到面板右上角（与导航行同行），导航行右侧留 52px
+   空位，标签滚到最右也不会被 X 盖住。桌面端（≥1024px）保持原版式。
+   title="关闭" 全 SPA 唯一；面板 max-w-6xl/max-h-[95vh] 唯一。 */
+@media (max-width: 1023.98px) {
+  .max-w-6xl.max-h-\[95vh\] {
+    position: relative;
+  }
+  [title="关闭"] {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+  }
+  .flex-1.overflow-y-auto.scrollbar-thin.p-2.sm\:p-4 {
+    padding-right: 52px !important;
+  }
+}
+
 /* ===== 手机顶栏「在线搜索」按钮（JS 补丁 qKs，fixed top-3） =====
    预编译 Tailwind CSS 里只有源码用过的工具类：right-3 存在，
    但 right-14 不存在。fixed 元素缺 right 值时回退到行内位置，
