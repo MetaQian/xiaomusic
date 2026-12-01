@@ -90,13 +90,29 @@
 }
 /* ===== 设置弹窗：手机端隐藏导航栏下方的页标题行 =====
    <768px 导航标签横向占顶行，当前页名已由选中标签显示，
-   其下的「图标 + 标题」行（原 X 所在行，X 已移到标签行右缘）纯冗余，
-   整行隐藏；内容区自带 p-3 内边距，顶部不贴边。
-   ≥768px（侧边栏布局）保留该行：桌面端关闭 X 就在那里。
-   类名串在 bundle 中唯一（kX 弹窗头部）。 */
+   其下的「图标 + 标题」行纯冗余，整行隐藏；内容区自带 p-3
+   内边距，顶部不贴边。≥768px（侧边栏布局）保留该行：
+   桌面端关闭 X 就在那里。类名串在 bundle 中唯一（kX 弹窗头部）。 */
 @media (max-width: 767.98px) {
   .flex.items-center.justify-between.p-3.sm\:p-4.md\:p-6.border-b.border-gray-300.flex-shrink-0 {
     display: none;
+  }
+}
+
+/* ===== 设置弹窗：手机端关闭 X 单独固定在卡片右上角 =====
+   X 用 JS 补丁的 inline style（absolute top:8 right:8，md:hidden），
+   锚点是卡片面板——需给面板 position:relative（.max-w-6xl.max-h-[95vh]
+   全 SPA 唯一）。导航行支持横向左滑，滚动容器是内层 scroller
+   （overflow-y:auto 使 overflow-x 计算为 auto），给它留 56px
+   margin-right：可视右缘停在 X 左缘左侧，任意滚动位置标签都不
+   会滑到 X 下方（X 宽约 44px + right:8 + 余量）。
+   类名串 .flex-1.overflow-y-auto… 在 bundle 中唯一。 */
+@media (max-width: 767.98px) {
+  .max-w-6xl.max-h-\[95vh\] {
+    position: relative;
+  }
+  .flex-1.overflow-y-auto.md\:overflow-y-auto.scrollbar-thin.p-2.sm\:p-4 {
+    margin-right: 56px !important;
   }
 }
 
