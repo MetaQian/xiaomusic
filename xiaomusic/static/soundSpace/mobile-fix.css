@@ -1,22 +1,11 @@
 /* soundSpace 移动端排版修复（fork 追加）：
    左上角汉堡按钮是 position:fixed（top-3 left-3，占高约 40px），
    顶部搜索区从页面顶端开始、未留空间，窄屏下两者重叠。
-   移动端给搜索头部加顶部内边距，为汉堡按钮留出工具栏行。 */
+   移动端给搜索头部加顶部内边距，为汉堡按钮留出工具栏行。
+   （右上角的「选择设备」下拉框通过 JS 补丁以同样方式 fixed 到
+   top-3 right-3，与该工具栏行同行，无需额外 CSS。） */
 @media (max-width: 1023.98px) {
   .bg-white\/40.backdrop-blur-md.border-b {
     padding-top: 60px;
-  }
-}
-
-/* 手机上看不到「选择音箱」下拉框的根因：设备下拉包在桌面控制条
-   （hidden sm:flex h-20）里，<640px 时整条被 display:none，内部再改也白改。
-   已在压缩版 JS 中把控制条改为始终显示，并隐藏其左侧（封面/歌名）与
-   中间（播放控制）分组，避免与手机大按钮重复；手机(<640px)上这里只把
-   控制条压扁，让下拉框不占太多高度。 */
-@media (max-width: 639.98px) {
-  .flex.h-20.items-center.justify-between.px-4 {
-    height: auto !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
   }
 }
