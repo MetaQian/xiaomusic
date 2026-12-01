@@ -75,7 +75,10 @@
 .md\:hidden.space-y-2 > div + div {
   margin-top: 6px !important; /* 覆盖 space-y-2 的 0.5rem */
 }
-.md\:hidden.space-y-2 > div > div:first-child {
+/* 序号列（flex-shrink-0 w-8 text-center，32→24px）。
+   注意：行内第一层子 div 是 flex 容器本身，必须按类名定位，
+   不能用 > div:first-child（会把整行内容压成 24px 宽，歌曲名全部消失） */
+.md\:hidden.space-y-2 > div .w-8.text-center {
   width: 24px !important;
 }
 .md\:hidden.space-y-2 > div button {
