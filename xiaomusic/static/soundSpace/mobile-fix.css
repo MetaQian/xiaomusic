@@ -8,11 +8,15 @@
   }
 }
 
-/* 移动端（<768px）原主题把「选择设备」下拉框包在 hidden md:block 里直接隐藏了，
-   这里单独放开：通过唯一类名 w-40 lg:w-48 用 :has() 精确定位该容器，不影响其他
-   两处 hidden md:block 元素。 */
-@media (max-width: 767.98px) {
-  .hidden.md\:block:has(.w-40.lg\:w-48) {
-    display: block;
+/* 手机上看不到「选择音箱」下拉框的根因：设备下拉包在桌面控制条
+   （hidden sm:flex h-20）里，<640px 时整条被 display:none，内部再改也白改。
+   已在压缩版 JS 中把控制条改为始终显示，并隐藏其左侧（封面/歌名）与
+   中间（播放控制）分组，避免与手机大按钮重复；手机(<640px)上这里只把
+   控制条压扁，让下拉框不占太多高度。 */
+@media (max-width: 639.98px) {
+  .flex.h-20.items-center.justify-between.px-4 {
+    height: auto !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
   }
 }

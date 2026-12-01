@@ -214,6 +214,13 @@ class AuthStaticFiles(StaticFiles):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
 
+    async def get_response(self, path: str, scope) -> Response:
+        response = await super().get_response(path, scope)
+        # 静态资源不做强缓存（no-cache = 允许缓存但每次须向服务器验证），
+        # 否则浏览器/浏览器内核会启发式缓存旧的 CSS/JS，更新主题后不生效
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
     async def __call__(self, scope, receive, send) -> None:
         request = Request(scope, receive)
         # 系统提示音，不走任何校验，直接允许访问(修复启用安全验证后，无法播放系统提示音的问题)
