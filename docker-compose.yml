@@ -1,0 +1,18 @@
+# xiaomusic - 本机部署（fork 自 MetaQian/xiaomusic，基于停止维护的 hanxi/xiaomusic v0.6.1 二次开发）
+# 更新流程：
+#   cd xiaomusic/
+#   docker build -t metaqian/xiaomusic:v0.6.1 .
+#   docker compose up -d
+services:
+  xiaomusic:
+    image: metaqian/xiaomusic:v0.6.1
+    container_name: xiaomusic
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      - TZ=Asia/Shanghai
+      - XIAOMUSIC_PUBLIC_PORT=8090
+    volumes:
+      - /vol1/1000/xiaomusic/music:/app/music
+      - /vol1/1000/xiaomusic/conf:/app/conf

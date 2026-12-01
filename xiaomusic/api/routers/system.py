@@ -26,6 +26,7 @@ from fastapi.openapi.utils import (
 )
 from fastapi.responses import (
     FileResponse,
+    RedirectResponse,
 )
 from qrcode.main import QRCode
 from starlette.background import (
@@ -54,9 +55,19 @@ auth_data_path = config.conf_path if config.conf_path else None
 mi_jia_api = MiJiaAPI(auth_data_path=auth_data_path)
 
 
+# 默认主题：访问 / 直接进入该主题；主题选择页保留在 /select
+DEFAULT_THEME_URL = "/static/soundSpace/index.html"
+
+
 @router.get("/")
 async def read_index():
-    """首页"""
+    """首页：默认重定向到 soundSpace 主题"""
+    return RedirectResponse(url=DEFAULT_THEME_URL, status_code=302)
+
+
+@router.get("/select")
+async def read_theme_select():
+    """主题选择页"""
     folder = os.path.dirname(
         os.path.dirname(os.path.dirname(__file__))
     )  # xiaomusic 目录
