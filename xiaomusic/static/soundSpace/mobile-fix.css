@@ -88,3 +88,11 @@
   width: 20px !important;
   height: 20px !important;
 }
+/* ===== 手机「当前列表」行：新增切换歌单下拉框（JS 补丁 qKp，md:hidden） =====
+   窄屏一行放不下「列表名徽章 + 下拉框」，手机端隐藏徽章
+   （下拉框显示的文字就是当前列表名，信息不丢失） */
+@media (max-width: 767.98px) {
+  .px-2.sm\:px-3.py-1.rounded-full.text-xs.sm\:text-sm.font-medium.bg-\[\#31c27c\].text-white.shadow-md {
+    display: none;
+  }
+}
