@@ -60,7 +60,11 @@ async def read_index():
     folder = os.path.dirname(
         os.path.dirname(os.path.dirname(__file__))
     )  # xiaomusic 目录
-    return FileResponse(f"{folder}/static/index.html")
+    # no-cache：HTML 入口页禁止启发式缓存，浏览器每次重新验证，避免更新后看到旧页面
+    return FileResponse(
+        f"{folder}/static/index.html",
+        headers={"Cache-Control": "no-cache"},
+    )
 
 
 @router.get("/api/get_qrcode")
