@@ -9,3 +9,79 @@
     padding-top: 60px;
   }
 }
+
+/* ===== 手机端底部播放卡片压缩（block sm:hidden，仅 <640px 存在） =====
+   封面 56→40px，播放大按钮 64→48px，前/后按钮 48→40px，
+   各段内边距收紧，整卡约 204px → 约 126px */
+.block.sm\:hidden > div:nth-child(1) {
+  padding: 8px 14px 4px !important; /* 原 px-4 pt-4 pb-3 */
+}
+.block.sm\:hidden .w-14.h-14 {
+  width: 40px !important;
+  height: 40px !important;
+}
+.block.sm\:hidden h3 {
+  font-size: 13px !important;
+}
+.block.sm\:hidden p {
+  font-size: 11px !important;
+  margin-top: 1px !important;
+}
+.block.sm\:hidden > div:nth-child(2) {
+  padding: 0 14px 2px !important; /* 原 px-4 pb-3 */
+}
+.block.sm\:hidden > div:nth-child(3) {
+  padding: 0 14px 8px !important; /* 原 pt-2 pb-5，gap 32→24px */
+  gap: 24px !important;
+}
+.block.sm\:hidden > div:nth-child(3) > button {
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(1),
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(3) {
+  padding: 6px !important;
+}
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(1) svg,
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(3) svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(2) {
+  width: 48px !important;
+  height: 48px !important;
+}
+.block.sm\:hidden > div:nth-child(3) > button:nth-child(2) svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* 底部面板顶部的进度滑块：内边距 4→2px，滑块圆点 16→12px */
+.relative.py-1.sm\:py-0 {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+.relative.py-1.sm\:py-0 .w-4.h-4 {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* ===== 手机端歌曲行压缩（md:hidden space-y-2，仅 <768px 存在） =====
+   卡片内边距 16px→7px/12px，行距 8→6px，序号列 32→24px，
+   播放按钮内边距 8→4px、图标 24→20px，单行约 64px → 约 48px */
+.md\:hidden.space-y-2 > div {
+  padding: 7px 12px !important;
+}
+.md\:hidden.space-y-2 > div + div {
+  margin-top: 6px !important; /* 覆盖 space-y-2 的 0.5rem */
+}
+.md\:hidden.space-y-2 > div > div:first-child {
+  width: 24px !important;
+}
+.md\:hidden.space-y-2 > div button {
+  padding: 4px !important;
+}
+.md\:hidden.space-y-2 > div svg {
+  width: 20px !important;
+  height: 20px !important;
+}
