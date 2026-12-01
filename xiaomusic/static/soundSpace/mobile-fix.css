@@ -88,6 +88,18 @@
   width: 20px !important;
   height: 20px !important;
 }
+/* ===== 手机顶栏「在线搜索」按钮（JS 补丁 qKs，fixed top-3） =====
+   预编译 Tailwind CSS 里只有源码用过的工具类：right-3 存在，
+   但 right-14 不存在。fixed 元素缺 right 值时回退到行内位置，
+   会贴到最左侧（x≈9），与左上角「选择设备」下拉框重叠。
+   显式指定 right:64px：设置齿轮左缘距右 56px（right-3 12px + 宽 44px），
+   留 8px 间距；最窄屏下也不会碰到左侧设备下拉框（右缘 172px 处）。 */
+@media (max-width: 1023.98px) {
+  [aria-label="在线搜索"] {
+    right: 64px !important;
+  }
+}
+
 /* ===== 手机「当前列表」行：新增切换歌单下拉框（JS 补丁 qKp，md:hidden） =====
    窄屏一行放不下「列表名徽章 + 下拉框」，手机端隐藏徽章
    （下拉框显示的文字就是当前列表名，信息不丢失） */
